@@ -1,0 +1,60 @@
+Base()
+Base()
+Desc()
+Base()
+Desc()
+Desc2()
+
+1. classname() и isA()
+Объект 0: classname() = Base, isA("Base") = да, isA("Desc") = нет, isA("Desc2") = нет
+Объект 1: classname() = Desc, isA("Base") = да, isA("Desc") = да, isA("Desc2") = нет
+Объект 2: classname() = Desc2, isA("Base") = да, isA("Desc") = да, isA("Desc2") = да
+
+2. Проверка только через classname()
+Объект 0: classname() = Base, isA("Desc") = нет
+classname() не равен Desc, приведение не выполняется
+Объект 1: classname() = Desc, isA("Desc") = да
+classname() равен Desc, приводим Base* к Desc* через (Desc*)
+Desc::descOnly()
+Объект 2: classname() = Desc2, isA("Desc") = да
+classname() не равен Desc, приведение не выполняется
+Desc2 является Desc, но classname() вернул Desc2, поэтому проверка не прошла
+
+3. Опасное приведение
+Base()
+Приводим Base* к Desc* через (Desc*)
+Указатель получен: 0x28f19087a70
+Но объект имеет тип Base, а не Desc, вызывать методы Desc нельзя
+~Base()
+
+4. Проверка isA() и приведение
+Объект 0: isA(Desc) = нет, приведение не выполняется
+Объект 1: isA(Desc) = да, приводим Base* к Desc* через (Desc*)
+Desc::descOnly()
+Объект 2: isA(Desc) = да, приводим Base* к Desc* через (Desc*)
+Desc::descOnly()
+
+5. Безопасное приведение dynamic_cast
+Объект 0: приводим Base* к Desc* через dynamic_cast
+dynamic_cast вернул nullptr, объект не является Desc
+Объект 1: приводим Base* к Desc* через dynamic_cast
+dynamic_cast вернул указатель, объект является Desc или его потомком
+Desc::descOnly()
+Объект 2: приводим Base* к Desc* через dynamic_cast
+dynamic_cast вернул указатель, объект является Desc или его потомком
+Desc::descOnly()
+
+6. Метод потомка через Base*
+Объект 0: приводим Base* к Desc2* через dynamic_cast
+dynamic_cast вернул nullptr, объект не является Desc2
+Объект 1: приводим Base* к Desc2* через dynamic_cast
+dynamic_cast вернул nullptr, объект не является Desc2
+Объект 2: приводим Base* к Desc2* через dynamic_cast
+dynamic_cast вернул указатель, объект является Desc2
+Desc2::desc2Only()
+~Base()
+~Desc()
+~Base()
+~Desc2()
+~Desc()
+~Base()

@@ -1,0 +1,68 @@
+
+1. unique_ptr
+Base()
+Desc()
+make_unique<Desc>() создал объект, им владеет first
+Desc::show()
+move(first) в second: first пуст, second владеет объектом
+first == nullptr
+Desc::show()
+~Desc()
+~Base()
+
+2. Передача unique_ptr в функцию
+Base()
+Desc()
+передаём move(obj) в takeUnique
+takeUnique(): начало
+Desc::show()
+takeUnique(): конец, объект удалится
+~Desc()
+~Base()
+после takeUnique: obj пуст, владение было передано
+
+3. Возврат unique_ptr из функции
+makeUniqueDesc(): создаю Desc
+Base()
+Desc()
+Desc::show()
+~Desc()
+~Base()
+
+4. shared_ptr и use_count()
+Base()
+Desc()
+make_shared<Desc>() создал объект, first владеет им
+use_count = 1
+копируем first в second, оба владеют объектом
+use_count = 2
+takeShared(): начало
+use_count = 3
+Desc::show()
+takeShared(): конец
+после takeShared use_count = 2
+после выхода из блока use_count = 1
+~Desc()
+~Base()
+после first.reset() first пуст, объект удалён
+
+5. Возврат shared_ptr из функции
+makeSharedDesc(): создаю Desc
+Base()
+Desc()
+use_count = 1
+Desc::show()
+~Desc()
+~Base()
+
+6. Локальный объект и unique_ptr
+Base()
+Base::show()
+local удалится в конце блока
+~Base()
+Base()
+Base::show()
+объект удалится вместе с unique_ptr
+~Base()
+
+Конец main

@@ -1,0 +1,48 @@
+
+1. Невиртуальные методы
+Base()
+Base()
+Desc()
+base.show(): Base::show()
+desc.show(): Desc::show()
+p->show(): Base::show()
+desc.Base::show(): Base::show()
+
+2. Виртуальные методы
+base.showVirtual(): Base::showVirtual()
+desc.showVirtual(): Desc::showVirtual()
+p->showVirtual(): Desc::showVirtual()
+
+3. method1() и method2()
+desc.method1(): method1 унаследован от Base, method2 невиртуальный
+Base::method1()
+Base::method2()
+p->method1(): method1 из Base, method2 невиртуальный
+Base::method1()
+Base::method2()
+desc.method1Virtual(): method2Virtual виртуальный
+Base::method1Virtual()
+Desc::method2Virtual()
+p->method1Virtual(): method2Virtual виртуальный
+Base::method1Virtual()
+Desc::method2Virtual()
+
+4. Виртуальный деструктор
+delete object, object = new Desc(), удаление через Base*
+Base()
+Desc()
+~Desc()
+~Base()
+delete object2, object2 = new NoVirtualDesc(), удаление через NoVirtualBase*
+~NoVirtualBase()
+
+5. Виртуальный конструктор
+Конструктор виртуальным быть не может.
+Используется функция createDesc().
+Base()
+Desc()
+~Desc()
+~Base()
+~Desc()
+~Base()
+~Base()

@@ -1,0 +1,47 @@
+Создаю Base и Desc
+Base(), адрес: 0xa5117ff938
+Base(), адрес: 0xa5117ff930
+Desc(), адрес: 0xa5117ff930
+
+func1: передача по значению
+Base(Base& obj), адрес: 0xa5117ff940, источник: 0xa5117ff938
+func1(Base obj): начало
+func1: приводим Base* к Desc* через dynamic_cast
+func1: dynamic_cast вернул nullptr, объект имеет тип Base
+func1(Base obj): конец
+~Base(), адрес: 0xa5117ff940
+Base(Base& obj), адрес: 0xa5117ff948, источник: 0xa5117ff930
+func1(Base obj): начало
+func1: приводим Base* к Desc* через dynamic_cast
+func1: dynamic_cast вернул nullptr, объект имеет тип Base
+func1(Base obj): конец
+~Base(), адрес: 0xa5117ff948
+
+func2: передача по указателю
+func2(Base* obj): начало
+func2: приводим Base* к Desc* через dynamic_cast<Desc*>(obj)
+func2: dynamic_cast вернул nullptr, объект имеет тип Base
+func2(Base* obj): конец
+func2(Base* obj): начало
+func2: приводим Base* к Desc* через dynamic_cast<Desc*>(obj)
+func2: dynamic_cast вернул указатель, объект имеет тип Desc
+Desc::descOnly()
+func2(Base* obj): конец
+func2(Base* obj): начало
+func2: передан nullptr, dynamic_cast не выполняется
+
+func3: передача по ссылке
+func3(Base& obj): начало
+func3: приводим Base* (&obj) к Desc* через dynamic_cast<Desc*>(&obj)
+func3: dynamic_cast вернул nullptr, объект имеет тип Base
+func3(Base& obj): конец
+func3(Base& obj): начало
+func3: приводим Base* (&obj) к Desc* через dynamic_cast<Desc*>(&obj)
+func3: dynamic_cast вернул указатель, объект имеет тип Desc
+Desc::descOnly()
+func3(Base& obj): конец
+
+Конец main
+~Desc(), адрес: 0xa5117ff930
+~Base(), адрес: 0xa5117ff930
+~Base(), адрес: 0xa5117ff938
