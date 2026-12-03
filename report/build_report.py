@@ -48,6 +48,7 @@ FIGURES = [
     ("shared", "05_3_shared.png", "shared_ptr: несколько владельцев и use_count()"),
     ("make_shared", "05_4_make_shared.png", "make_shared: возврат из функции"),
     ("lifetime", "05_5_lifetime.png", "Время жизни локального объекта и unique_ptr"),
+    ("github", "32_github.png", "История коммитов GitHub"),
 ]
 
 FIG_NO = {key: i + 1 for i, (key, _file, _caption) in enumerate(FIGURES)}
@@ -686,18 +687,18 @@ add_figure("lifetime")
 # ---------------------------------------------------------------------------
 doc.add_page_break()
 heading("Git", before=0)
-body("Ссылка на репозиторий GitHub:")
+body("Проект размещён в репозитории GitHub:")
 para(
-    "https://github.com/______________________",
+    "https://github.com/tml011/Lab5",
     align=WD_ALIGN_PARAGRAPH.LEFT,
     first=1.25,
     line=1.5,
 )
 body(
-    "Для защиты необходимо вставить скриншот истории коммитов из GitHub. "
-    "Место для него отмечено ниже."
+    "История коммитов проекта приведена на рисунке 32. "
+    "В репозитории находятся исходники, CMakeLists.txt, README, отчёт и скриншоты."
 )
-add_github_placeholder()
+add_figure("github")
 
 doc.add_page_break()
 heading("Выводы по лабораторной работе", before=0)
